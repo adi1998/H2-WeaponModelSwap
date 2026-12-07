@@ -27,13 +27,14 @@ function BuildModelDataTable()
         if traitData.ReplacementGrannyModels then
             local weaponName = traitData.RequiredWeapon
             mod.ModelData[weaponName] = mod.ModelData[weaponName] or {}
-            mod.ModelData[weaponName][traitName] = game.DeepCopyTable(traitData.ReplacementGrannyModels)
             mod.ModelData[weaponName].ModelSets = mod.ModelData[weaponName].ModelSets or {}
             for orig, new in pairs(traitData.ReplacementGrannyModels) do
                 local suffix = getDisplaySuffix(new)
                 local displayName = game.GetDisplayName({ Text = traitName })
                 mod.ModelData[weaponName].ModelSets[orig] = mod.ModelData[weaponName].ModelSets[orig] or {}
-                table.insert(mod.ModelData[weaponName].ModelSets[orig], new)
+                if not game.Contains(mod.ModelData[weaponName].ModelSets[orig], new) then
+                    table.insert(mod.ModelData[weaponName].ModelSets[orig], new)
+                end
                 mod.AspectModelDisplayNameMap[new] = displayName
                 if orig == new then -- base aspects
                     mod.WeaponModelDisplayNameMap[new] = suffix

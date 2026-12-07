@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Remove duplicate entries using a previously seen model.
+
 ## [1.0.0] - 2026-12-07
 
 - First version of the mod!
