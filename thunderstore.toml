@@ -6,7 +6,7 @@ namespace = "zerp"
 name = "WeaponModelSwap"
 versionNumber = "1.0.0"
 description = "Allows you to override the current weapon model with one from another aspect of that weapon."
-websiteUrl = "https://github.com/adi1998/H2-MoreFeaturedSirens"
+websiteUrl = "https://github.com/adi1998/H2-WeaponModelSwap"
 containsNsfwContent = false
 
 [package.dependencies]

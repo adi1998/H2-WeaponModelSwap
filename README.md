@@ -6,7 +6,7 @@ Allows you to override the current weapon model with one from another aspect of 
 
 Use the ImGui menu (defualt keybind to open menu: INSERT) to set the model overrides for the weapon.
 
-![menu](./images/menu.png)
+![menu](images/menu.png)
 
 ## Installation
 
