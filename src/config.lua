@@ -1,26 +1,44 @@
 local config = {
     enabled = false,
     WeaponSuit = {
-        WeaponSuitR_Base_Mesh = "WeaponSuitR_Base_Mesh",
-        WeaponSuitL_Base_Mesh = "WeaponSuitL_Base_Mesh",
-        WeaponSuitB_Base_Mesh = "WeaponSuitB_Base_Mesh",
+        Enabled = true,
+        ReplacementGrannyModels = {
+            WeaponSuitR_Base_Mesh = "WeaponSuitR_Base_Mesh",
+            WeaponSuitL_Base_Mesh = "WeaponSuitL_Base_Mesh",
+            WeaponSuitB_Base_Mesh = "WeaponSuitB_Base_Mesh",
+        }
     },
     WeaponAxe = {
-        Melinoe_Axe_Mesh1 = "Melinoe_Axe_Mesh1"
+        Enabled = true,
+        ReplacementGrannyModels = {
+            Melinoe_Axe_Mesh1 = "Melinoe_Axe_Mesh1"
+        }
     },
     WeaponStaffSwing = {
-        WeaponStaff_Mesh = "WeaponStaff_Mesh"
+        Enabled = true,
+        ReplacementGrannyModels = {
+            WeaponStaff_Mesh = "WeaponStaff_Mesh"
+        }
     },
     WeaponDagger = {
-        WeaponDaggerA_Mesh = "WeaponDaggerA_Mesh",
-        WeaponDaggerB_Mesh = "WeaponDaggerB_Mesh"
+        Enabled = true,
+        ReplacementGrannyModels = {
+            WeaponDaggerA_Mesh = "WeaponDaggerA_Mesh",
+            WeaponDaggerB_Mesh = "WeaponDaggerB_Mesh"
+        }
     },
     WeaponLob = {
-        WeaponLob_Mesh = "WeaponLob_Mesh"
+        Enabled = true,
+        ReplacementGrannyModels = {
+            WeaponLob_Mesh = "WeaponLob_Mesh"
+        }
     },
     WeaponTorch = {
-        WeaponTorchR_Mesh = "WeaponTorchR_Mesh",
-        WeaponTorchL_Mesh = "WeaponTorchL_Mesh"
+        Enabled = true,
+        ReplacementGrannyModels = {
+            WeaponTorchR_Mesh = "WeaponTorchR_Mesh",
+            WeaponTorchL_Mesh = "WeaponTorchL_Mesh"
+        }
     }
 }
 
