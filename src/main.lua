@@ -56,6 +56,7 @@ public.config = config
 local function on_ready()
     -- what to do when we are ready, but not re-do on reload.
     mod = modutil.mod.Mod.Register(_PLUGIN.guid)
+    ArrayGet = modutil.mod.IndexArray.Get
     import 'ready.lua'
 end
 

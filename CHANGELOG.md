@@ -2,7 +2,8 @@
 
 ## [Unreleased]
 
-- Remove duplicate entries using a previously seen model.
+- Fix Supay model/animation overrides.
+- Remove duplicate entries due to modded Aspect using vanilla weapon models.
 
 ## [1.0.0] - 2026-12-07
 

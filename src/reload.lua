@@ -48,6 +48,30 @@ if game.CurrentRun and game.CurrentRun.Hero then
     BuildModelDataTable()
 end
 
+
+local modelExtraData = {
+    WeaponTorch = {
+        ModelKeyOverrides = {
+            WeaponTorchR_Mesh = "WeaponTorchR_Supay_Mesh",
+            WeaponTorchL_Mesh = "WeaponTorchL_Supay_Mesh",
+        },
+        SwapAnimationData = {
+            SupayTorchFlameRight = {
+                WeaponTorchR_Mesh = "MelTorchFlameRight",
+                WeaponTorchR_Eos_Mesh = "EosTorchFlameRight",
+                WeaponTorchR_Moros_Mesh = "MorosTorchFlameRight",
+                WeaponTorchR_Supay_Mesh = "Reverse"
+            },
+            SupayTorchFlameLeft = {
+                WeaponTorchL_Mesh = "MelTorchFlameLeft",
+                WeaponTorchL_Eos_Mesh = "EosTorchFlameLeft",
+                WeaponTorchL_Moros_Mesh = "MorosTorchFlameLeft",
+                WeaponTorchL_Supay_Mesh = "Reverse"
+            },
+        }
+    }
+}
+
 function mod.ApplyAllTraitWeapons(hero)
     for k, traitData in pairs( hero.Traits ) do
 		if traitData.ReplacementGrannyModels ~= nil then
@@ -56,12 +80,22 @@ function mod.ApplyAllTraitWeapons(hero)
 			end
 		end
 	end
+
+    for weaponName, data in pairs(modelExtraData) do
+        for _, modelKey in pairs(data.ModelKeyOverrides or {}) do
+            Original_SetThingProperty({ Property = "GrannyAlternateModelAttachment", Value = modelKey, OriginalAttachmentModel = modelKey, DestinationId = hero.ObjectId })
+        end
+        for originalAnim, _ in pairs(data.SwapAnimationData or {}) do
+            game.SwapAnimation({Name = originalAnim, Reverse = true})
+        end
+    end
+
 end
 
 function mod.SwapWeaponMesh()
     if ConfigRead.enabled then
         mod.ApplyAllTraitWeapons(game.CurrentRun.Hero)
-        for _, modelSwapData in pairs(ConfigRead) do
+        for weaponName, modelSwapData in pairs(ConfigRead) do
             if type(modelSwapData) == "table" and modelSwapData.Enabled then
                 for key, value in pairs(modelSwapData.ReplacementGrannyModels) do
                     Original_SetThingProperty({
@@ -70,6 +104,21 @@ function mod.SwapWeaponMesh()
                         OriginalAttachmentModel = key,
                         DestinationId = game.CurrentRun.Hero.ObjectId,
                     })
+                    local extraAttachemntModel = ArrayGet(modelExtraData, {weaponName, "ModelKeyOverrides", key})
+                    if extraAttachemntModel then
+                        Original_SetThingProperty({
+                            Property = "GrannyAlternateModelAttachment",
+                            Value = value,
+                            OriginalAttachmentModel = extraAttachemntModel,
+                            DestinationId = game.CurrentRun.Hero.ObjectId,
+                        })
+                    end
+                    local swapAnimationData = ArrayGet(modelExtraData, {weaponName, "SwapAnimationData"})
+                    for originalAnim, replacementMap in pairs(swapAnimationData or {}) do
+                        if replacementMap[value] then
+                            game.SwapAnimation({Name = originalAnim, DestinationName = replacementMap[value], Reverse = replacementMap[value] == "Reverse"})
+                        end
+                    end
                 end
             end
         end
