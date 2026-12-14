@@ -4,6 +4,7 @@
 
 - Fix Supay model/animation overrides.
 - Remove duplicate entries due to modded Aspect using vanilla weapon models.
+- Add WeaponFusion integration when two aspects from the same weapon are fused.
 
 ## [1.0.0] - 2026-12-07
 

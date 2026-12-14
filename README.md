@@ -1,6 +1,6 @@
 ## Weapon Model Swap
 
-Allows you to override the current weapon model with one from another aspect of that weapon. Integrates with WeaponFusion mod for some same weapon fusions.
+Allows you to override the current weapon model with one from another aspect of that weapon. Integrates with [WeaponFusion](https://thunderstore.io/c/hades-ii/p/zerp/WeaponFusion/) mod for some same weapon fusions.
 
 ## Usage
 
@@ -16,4 +16,4 @@ It is recommended to backup your save from `%USERPROFILE%\Saved Games\Hades II\P
 
 ## Issues and feedback
 
-Report any issues or feedback [here](https://github.com/adi1998/H2-ShopQOL/issues) or on [Discord](https://discord.gg/KuMbyrN).
+Report any issues or feedback [here](https://github.com/adi1998/H2-WeaponModelSwap/issues) or on [Discord](https://discord.gg/KuMbyrN).
