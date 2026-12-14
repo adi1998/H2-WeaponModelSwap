@@ -35,6 +35,16 @@ function DrawMenu()
             mod.SwapWeaponMesh()
         end
     end
+
+    if weapon_fusion then
+        value, selected = rom.ImGui.Checkbox("Weapon Fusion integration", ConfigRead.weapon_fusion_compat)
+        if selected then
+            ConfigRead.weapon_fusion_compat = value
+            config.weapon_fusion_compat = value
+            mod.SwapWeaponMesh()
+        end
+    end
+
     for _, weaponName in pairs(weaponDisplayOrder) do
         rom.ImGui.Separator()
         local enabled = ConfigRead[weaponName].Enabled

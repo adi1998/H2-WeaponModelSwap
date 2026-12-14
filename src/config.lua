@@ -1,5 +1,6 @@
 local config = {
     enabled = false,
+    weapon_fusion_compat = true,
     WeaponSuit = {
         Enabled = true,
         ReplacementGrannyModels = {
@@ -43,7 +44,6 @@ local config = {
 }
 
 local config_desc = {
-
 }
 
 return config, config_desc

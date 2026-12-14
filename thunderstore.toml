@@ -5,7 +5,7 @@ schemaVersion = "0.0.1"
 namespace = "zerp"
 name = "WeaponModelSwap"
 versionNumber = "1.0.0"
-description = "Allows you to override the current weapon model with one from another aspect of that weapon."
+description = "Allows you to override the current weapon model with one from another aspect of that weapon. Integrates with WeaponFusion mod for some same weapon fusions."
 websiteUrl = "https://github.com/adi1998/H2-WeaponModelSwap"
 containsNsfwContent = false
 

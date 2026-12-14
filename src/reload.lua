@@ -90,6 +90,10 @@ function mod.ApplyAllTraitWeapons(hero)
         end
     end
 
+    for key, value in pairs(game.SessionMapState[_PLUGIN.guid .. "FusionAnimSwaps"] or {}) do
+        game.SwapAnimation({Name = key, Reverse = true})
+    end
+    game.SessionMapState[_PLUGIN.guid .. "FusionAnimSwaps"] = nil
 end
 
 function mod.SwapWeaponMesh()
@@ -97,7 +101,11 @@ function mod.SwapWeaponMesh()
         mod.ApplyAllTraitWeapons(game.CurrentRun.Hero)
         for weaponName, modelSwapData in pairs(ConfigRead) do
             if type(modelSwapData) == "table" and modelSwapData.Enabled then
-                for key, value in pairs(modelSwapData.ReplacementGrannyModels) do
+                local replacementGrannyModels = modelSwapData.ReplacementGrannyModels
+                if weapon_fusion and ConfigRead.weapon_fusion_compat then
+                    replacementGrannyModels = mod.GetWeaponFusionReplacementModels(weaponName) or replacementGrannyModels
+                end
+                for key, value in pairs(replacementGrannyModels) do
                     Original_SetThingProperty({
                         Property = "GrannyAlternateModelAttachment",
                         Value = value,
@@ -120,6 +128,127 @@ function mod.SwapWeaponMesh()
                         end
                     end
                 end
+                if weapon_fusion and ConfigRead.weapon_fusion_compat then
+                    local swapAnimations = mod.GetWeaponFusionSwapAnimationData(weaponName)
+                    for key, value in pairs(swapAnimations or {}) do
+                        game.SwapAnimation({Name = key, DestinationName = value, Reverse = value == "Reverse"})
+                        game.SessionMapState[_PLUGIN.guid .. "FusionAnimSwaps"] = game.SessionMapState[_PLUGIN.guid .. "FusionAnimSwaps"] or {}
+                        game.SessionMapState[_PLUGIN.guid .. "FusionAnimSwaps"][key] = true
+                    end
+                end
+            end
+        end
+    end
+end
+
+local weaponFusionModelData = {
+    WeaponSuit = {
+        Primary = {
+            WeaponSuitL_Base_Mesh = true,
+            WeaponSuitR_Base_Mesh = true,
+        },
+        Secondary = {
+            WeaponSuitB_Base_Mesh = true,
+        }
+    },
+    WeaponTorch = {
+        Secondary = {
+            WeaponTorchR_Mesh = true,
+            WeaponTorchL_Mesh = true,
+        },
+        Primary = {}
+    },
+    WeaponDagger = {
+        Primary = {
+            WeaponDaggerA_Mesh = true,
+        },
+        Secondary = {
+            WeaponDaggerB_Mesh = true,
+        }
+    }
+}
+
+function mod.GetWeaponFusionReplacementModels(weaponName)
+    local currentPrimaryAspect = game.GameState.LastWeaponUpgradeName[weaponName]
+    if currentPrimaryAspect and weaponFusionModelData[weaponName] then
+        local trait_1 = game.TraitData[currentPrimaryAspect]
+        local currentSecondaryAspect = trait_1["zerp-WeaponFusion" .. "SecondaryAspect"]
+        if currentSecondaryAspect then
+            local trait_2 = game.TraitData[string.gsub(currentSecondaryAspect, "_Secondary", "")]
+            if weaponName == trait_2.RequiredWeapon then
+                local result = {}
+                for key, _ in pairs(weaponFusionModelData[weaponName].Primary) do
+                    result[key] = trait_1.ReplacementGrannyModels[key]
+                end
+                for key, _ in pairs(weaponFusionModelData[weaponName].Secondary) do
+                    result[key] = trait_2.ReplacementGrannyModels[key]
+                end
+                return result
+            end
+        end
+    end
+end
+
+local weaponFusionSwapAnimData = {
+    WeaponTorch = {
+        Secondary = {},
+        Primary = {
+            TorchSpecialDurationAspect = {
+                MelTorchFlameRight = "Reverse",
+                EosTorchFlameRight = "MelTorchFlameRight",
+                MorosTorchFlameRight = "MelTorchFlameRight",
+                SupayTorchFlameRight = "MelTorchFlameRight",
+                MelTorchFlameLeft = "Reverse",
+                EosTorchFlameLeft = "MelTorchFlameLeft",
+                MorosTorchFlameLeft = "MelTorchFlameLeft",
+                SupayTorchFlameLeft = "MelTorchFlameLeft",
+            },
+            TorchSprintRecallAspect = {
+                MelTorchFlameRight = "EosTorchFlameRight",
+                EosTorchFlameRight = "Reverse",
+                MorosTorchFlameRight = "EosTorchFlameRight",
+                SupayTorchFlameRight = "EosTorchFlameRight",
+                MelTorchFlameLeft = "EosTorchFlameLeft",
+                EosTorchFlameLeft = "Reverse",
+                MorosTorchFlameLeft = "EosTorchFlameLeft",
+                SupayTorchFlameLeft = "EosTorchFlameLeft",
+            },
+            TorchDetonateAspect = {
+                MelTorchFlameRight = "MorosTorchFlameRight",
+                EosTorchFlameRight = "MorosTorchFlameRight",
+                MorosTorchFlameRight = "Reverse",
+                SupayTorchFlameRight = "MorosTorchFlameRight",
+                MelTorchFlameLeft = "MorosTorchFlameLeft",
+                EosTorchFlameLeft = "MorosTorchFlameLeft",
+                MorosTorchFlameLeft = "Reverse",
+                SupayTorchFlameLeft = "MorosTorchFlameLeft",
+            },
+            TorchAutofireAspect = {
+                MelTorchFlameRight = "SupayTorchFlameRight",
+                EosTorchFlameRight = "SupayTorchFlameRight",
+                MorosTorchFlameRight = "SupayTorchFlameRight",
+                SupayTorchFlameRight = "Reverse",
+                MelTorchFlameLeft = "SupayTorchFlameLeft",
+                EosTorchFlameLeft = "SupayTorchFlameLeft",
+                MorosTorchFlameLeft = "SupayTorchFlameLeft",
+                SupayTorchFlameLeft = "Reverse",
+            },
+        }
+    }
+}
+
+function mod.GetWeaponFusionSwapAnimationData(weaponName)
+    local currentPrimaryAspect = game.GameState.LastWeaponUpgradeName[weaponName]
+    if currentPrimaryAspect and weaponFusionSwapAnimData[weaponName] then
+        local trait_1 = game.TraitData[currentPrimaryAspect]
+        local currentSecondaryAspect = trait_1["zerp-WeaponFusion" .. "SecondaryAspect"]
+        if currentSecondaryAspect then
+            local trait_2 = game.TraitData[string.gsub(currentSecondaryAspect, "_Secondary", "")]
+            if weaponName == trait_2.RequiredWeapon then
+                local result = {}
+                game.OverwriteTableKeys(result, weaponFusionSwapAnimData[weaponName].Primary[trait_1.Name])
+                game.OverwriteTableKeys(result, weaponFusionSwapAnimData[weaponName].Secondary[trait_2.Name])
+                return result
             end
         end
     end

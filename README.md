@@ -1,6 +1,6 @@
 ## Weapon Model Swap
 
-Allows you to override the current weapon model with one from another aspect of that weapon.
+Allows you to override the current weapon model with one from another aspect of that weapon. Integrates with WeaponFusion mod for some same weapon fusions.
 
 ## Usage
 
